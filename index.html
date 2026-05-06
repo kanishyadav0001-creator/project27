@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <h2>JavaScript Class Inheritance</h2>
+
+    <p id="details"></p>
+    <p id="greetings"></p>
+
+    <script>
+        // 1. Create the PARENT class
+        class Student {
+            constructor(name) {
+                this.studentName = name;
+            }
+
+            // A regular method
+            present() {
+                return "I am " + this.studentName;
+            }
+
+            // A STATIC method (Goal: static method in parent)
+            static hello() {
+                return "Hello from the Student Class!";
+            }
+        }
+
+        // 2. Create the CHILD class (Goal: inheriting the class)
+        class Grade extends Student {
+            constructor(name, grade) {
+                super(name); // super() calls the parent constructor
+                this.studentGrade = grade;
+            }
+
+            show() {
+                // Fixed the quotes and variables here
+                return this.present() + ', and I am in ' + this.studentGrade;
+            }
+        }
+
+        // 3. Create the Object
+        let myStudent = new Grade("Tina", "Grade 6");
+
+        // Display the non-static method
+        document.getElementById("details").innerHTML = myStudent.show();
+
+        // 4. Access the STATIC method (Goal: access static method)
+        // Remember: Static methods use the Class name, not the object name
+        document.getElementById("greetings").innerHTML = Student.hello();
+
+    </script>
+</body>
+</html>
